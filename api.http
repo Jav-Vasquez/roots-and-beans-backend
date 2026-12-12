@@ -1,0 +1,34 @@
+### Peticiones de prueba (se pueden ejecutar con la extensión REST Client de VS Code o desde IntelliJ)
+
+@api = http://localhost:8080/api
+
+### Catálogo (público)
+GET {{api}}/products
+
+### Login como administrador (copiar el token de la respuesta)
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@duoc.cl",
+  "password": "admin123"
+}
+
+### Crear producto (cambiar TOKEN por el token del login)
+POST {{api}}/products
+Authorization: Bearer TOKEN
+Content-Type: application/json
+
+{
+  "name": "Café Brasil",
+  "description": "Café de Minas Gerais con notas a nuez.",
+  "price": 10500,
+  "offerPrice": null,
+  "stock": 10,
+  "criticalStock": 3,
+  "imageUrl": "/img/cafe-huila.jpg",
+  "categoryId": 1
+}
+
+### Sin token: responde 401
+GET {{api}}/users
